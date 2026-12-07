@@ -27,12 +27,12 @@ Un cambio está listo cuando `npm run lint` y `npm run build` pasan.
 | `src/data/profile.ts` | Nombre, rol, texto de «Sobre mí» con el tono de cada fragmento y enlaces de contacto. |
 | `src/data/projects.ts` | Proyectos con su stack, demo y repositorio. Todos necesitan demo para el botón «Visitar». |
 | `src/data/skills.ts` | Habilidades agrupadas en Frontend, Backend y datos, y Flujo de trabajo. |
-| `src/components/tape/` | Una capa por sección (`HeroLayer`, `AboutLayer`, `ProjectsLayer`, `SkillsLayer`, `ContactLayer`), el OSD con el monograma JL, los efectos VHS y `TapeStage`, que las monta. |
+| `src/components/tape/` | Una capa por sección (`HeroLayer`, `AboutLayer`, `ProjectsLayer`, `SkillsLayer`, `ExperienceLayer`, `ContactLayer`), el OSD con el monograma JL, los efectos VHS y `TapeStage`, que las monta. |
 | `src/components/tape/animations.ts` | Toda la animación: la intro, los bucles del hero y la línea de tiempo atada al scroll. |
 
 ## Cómo funciona el scroll
 
-`TapeStage` es una pista de `700svh` con un escenario fijo encima (`position: sticky`). El scroll
+`TapeStage` es una pista de `820svh` con un escenario fijo encima (`position: sticky`). El scroll
 no mueve el contenido. Avanza una línea de tiempo de GSAP que apaga una capa y enciende la
 siguiente. Los botones de salto (visibles al navegar con Tab) usan `labelToScroll` para llegar a
 cada sección ya encendida.

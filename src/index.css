@@ -48,6 +48,16 @@
     1px 0 rgb(0 240 255 / 0.55);
 }
 
+@utility experience-link {
+  @apply inline-flex min-h-11 items-center gap-1 font-vhs text-2xl underline decoration-1 underline-offset-4;
+  &:hover, &:focus-visible {
+    color: #804000;
+  }
+  &:focus-visible {
+    outline-color: currentColor;
+  }
+}
+
 @layer base {
   html {
     background: var(--color-void);
