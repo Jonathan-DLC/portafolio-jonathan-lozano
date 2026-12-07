@@ -3,6 +3,8 @@
 Una sola página que se recorre como una cinta VHS. Al hacer scroll, cada sección se apaga como un
 televisor viejo y la siguiente se enciende, mientras el OSD marca avance o rebobinado.
 
+**Deploy:** [Ver portafolio en línea](https://portafolio-jonathan-lozano.vercel.app/)
+
 Vite, React, TypeScript, Tailwind CSS 4 y GSAP con ScrollTrigger. Las versiones están en
 `package.json`.
 
@@ -27,7 +29,6 @@ Un cambio está listo cuando `npm run lint` y `npm run build` pasan.
 | `src/data/skills.ts` | Habilidades agrupadas en Frontend, Backend y datos, y Flujo de trabajo. |
 | `src/components/tape/` | Una capa por sección (`HeroLayer`, `AboutLayer`, `ProjectsLayer`, `SkillsLayer`, `ContactLayer`), el OSD con el monograma JL, los efectos VHS y `TapeStage`, que las monta. |
 | `src/components/tape/animations.ts` | Toda la animación: la intro, los bucles del hero y la línea de tiempo atada al scroll. |
-| `docs/` | Documento de marca personal del que salen la paleta, las secciones y el texto. Es interno y no se sube al repositorio. |
 
 ## Cómo funciona el scroll
 
@@ -41,10 +42,6 @@ uno, un scroll durante la intro dejaría el hero apagado al volver arriba.
 
 Con «reducir movimiento» activado en el sistema no hay intro ni bucles, y las capas solo se
 funden.
-
-## Por hacer
-
-- Imagen para compartir el enlace en redes (`og:image`).
 
 ## Créditos
 
