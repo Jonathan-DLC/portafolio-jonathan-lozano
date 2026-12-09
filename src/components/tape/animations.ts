@@ -1,7 +1,7 @@
 import { gsap } from '@/lib/gsap'
 
 export type TapeMode = 'PLAY ▶' | 'FF ▶▶' | 'REW ◀◀' | 'STOP ■'
-export type Chapter = 'Inicio' | 'Sobre mí' | 'Proyectos' | 'Habilidades' | 'Última experiencia' | 'Contacto'
+export type Chapter = 'Inicio' | 'Sobre mí' | 'Proyectos' | 'Última experiencia' | 'Habilidades' | 'Contacto'
 
 type Select = (selector: string) => Element[]
 
@@ -128,20 +128,20 @@ export function buildTapeTimeline(q: Select, track: Element, calm: boolean) {
   tape.from(q('[data-tape="cassette"]'), { xPercent: 110, duration: 0.6, stagger: 0.35, ease: 'power2.out' })
   tape.addLabel('projects')
   hold(0.8)
-  tape.addLabel('toSkills')
+  tape.addLabel('toExperience')
   switchOff(work)
+  switchOn(experience)
+  tape.addLabel('experience')
+  hold(1.2)
+  tape.addLabel('toSkills')
+  switchOff(experience)
   switchOn(skills)
   // Los casetes de habilidades entran desde abajo, como una cinta que se mete en la videocasetera.
   tape.from(q('[data-tape="skill-case"]'), { yPercent: 130, duration: 0.6, stagger: 0.3, ease: 'power2.out' })
   tape.addLabel('skills')
   hold(0.8)
-  tape.addLabel('toExperience')
-  switchOff(skills)
-  switchOn(experience)
-  tape.addLabel('experience')
-  hold(1.2)
   tape.addLabel('toContact')
-  switchOff(experience)
+  switchOff(skills)
   switchOn(contact)
   tape.addLabel('contact')
   hold(0.6)
@@ -152,8 +152,8 @@ export function chapterAt(tape: gsap.core.Timeline, progress: number): Chapter {
   const time = progress * tape.duration()
   if (time < tape.labels.toAbout) return 'Inicio'
   if (time < tape.labels.toProjects) return 'Sobre mí'
-  if (time < tape.labels.toSkills) return 'Proyectos'
-  if (time < tape.labels.toExperience) return 'Habilidades'
-  if (time < tape.labels.toContact) return 'Última experiencia'
+  if (time < tape.labels.toExperience) return 'Proyectos'
+  if (time < tape.labels.toSkills) return 'Última experiencia'
+  if (time < tape.labels.toContact) return 'Habilidades'
   return 'Contacto'
 }

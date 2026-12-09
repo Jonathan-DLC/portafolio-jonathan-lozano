@@ -22,8 +22,8 @@ import { VhsOverlay } from './VhsOverlay'
 const SKIP_TARGETS = [
   { label: 'Ir a Sobre mí', timelineLabel: 'about' },
   { label: 'Ir a Proyectos', timelineLabel: 'projects' },
-  { label: 'Ir a Habilidades', timelineLabel: 'skills' },
   { label: 'Ir a Última experiencia', timelineLabel: 'experience' },
+  { label: 'Ir a Habilidades', timelineLabel: 'skills' },
   { label: 'Ir a Contacto', timelineLabel: 'contact' },
 ]
 
@@ -117,8 +117,8 @@ export function TapeStage() {
       <div ref={trackRef} className="relative h-[820svh]">
         <div className="sticky top-0 h-svh min-h-[560px] overflow-hidden bg-void">
           <ContactLayer />
-          <ExperienceLayer />
           <SkillsLayer />
+          <ExperienceLayer />
           <ProjectsLayer />
           <AboutLayer />
           <HeroLayer />
