@@ -1,16 +1,17 @@
 import { profile } from '@/data/profile'
+import { LayerRegion } from './LayerRegion'
 
 export function ContactLayer() {
   return (
     <footer
       id="contacto"
       data-tape="layer-contact"
-      className="absolute inset-0 z-[1] flex items-center bg-night"
+      className="absolute inset-0 z-[1] bg-night"
     >
       <svg aria-hidden="true" className="absolute inset-0 size-full opacity-12">
         <rect width="100%" height="100%" filter="url(#tape-noise)" />
       </svg>
-      <div className="relative mx-auto flex w-full max-w-[1180px] flex-wrap items-end justify-between gap-10 px-[clamp(20px,5vw,64px)]">
+      <LayerRegion className="flex flex-wrap items-end justify-between gap-10">
         <div>
           <p className="m-0 font-vhs text-2xl text-ember">Fin de la cinta</p>
           <h2 className="mt-2.5 mb-0 text-[clamp(48px,7vw,104px)] leading-[0.9] font-bold tracking-[-0.04em] text-chroma">
@@ -32,7 +33,7 @@ export function ContactLayer() {
             </a>
           ))}
         </nav>
-      </div>
+      </LayerRegion>
     </footer>
   )
 }

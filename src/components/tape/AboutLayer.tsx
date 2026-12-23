@@ -1,4 +1,5 @@
 import { profile, type AboutTone } from '@/data/profile'
+import { LayerRegion } from './LayerRegion'
 
 const TONE_CLASS: Record<AboutTone, string> = {
   interest: 'text-signal',
@@ -18,10 +19,10 @@ export function AboutLayer() {
       id="sobre-mi"
       data-tape="layer-about"
       aria-labelledby="sobre-mi-titulo"
-      className="absolute inset-0 z-[4] flex items-center bg-night"
+      className="absolute inset-0 z-[4] bg-night"
     >
       <div aria-hidden="true" className="absolute top-[10%] -right-[10%] h-[40vw] w-[50vw] rounded-full bg-signal opacity-7 blur-[140px]" />
-      <div className="relative mx-auto w-full max-w-[1180px] px-[clamp(20px,5vw,64px)]">
+      <LayerRegion>
         <h2 id="sobre-mi-titulo" className="m-0 font-vhs text-[28px] font-normal text-signal">
           Sobre mí
         </h2>
@@ -35,7 +36,7 @@ export function AboutLayer() {
             </span>
           ))}
         </p>
-      </div>
+      </LayerRegion>
     </section>
   )
 }

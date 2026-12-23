@@ -41,14 +41,13 @@ export function HeroLayer() {
         </div>
 
         <div
-          data-tape="bike"
           aria-hidden="true"
-          className="absolute bottom-[calc(24%-18px)] left-[14%] aspect-[320/130] w-[min(50vw,620px,62vh)]"
+          className="absolute bottom-[calc(24%-8px)] left-[14%] aspect-[270/140] w-[min(64vw,560px,58vh)] lg:left-[44%] short:left-[48%]"
         >
           <Motorbike />
         </div>
 
-        <div className="absolute inset-x-0 top-[clamp(90px,15vh,160px)] z-[2]">
+        <div className="absolute inset-x-0 top-[clamp(90px,15vh,160px)] z-[2] short:top-14">
           <div className="mx-auto max-w-[1180px] px-[clamp(20px,5vw,64px)]">
             <div className="relative inline-block">
               <h1 data-tape="title" className={`m-0 ${titleClass}`}>

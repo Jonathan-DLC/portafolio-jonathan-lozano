@@ -1,10 +1,11 @@
-import { useRef, useState } from 'react'
+import { useRef, useState, type FocusEvent } from 'react'
 import { gsap, ScrollTrigger, useGSAP } from '@/lib/gsap'
 import { AboutLayer } from './AboutLayer'
 import {
   buildTapeTimeline,
   chapterAt,
   playIntro,
+  scrollToReveal,
   startAmbient,
   trackingGlitch,
   type Chapter,
@@ -98,6 +99,14 @@ export function TapeStage() {
     window.scrollTo({ top: trigger.labelToScroll(label), behavior: 'smooth' })
   }
 
+  // Con Tab se puede llegar a un enlace que todavía está fuera de la zona visible.
+  const revealFocused = (event: FocusEvent<HTMLElement>) => {
+    if (!tapeRef.current || !event.target.matches(':focus-visible')) return
+    const top = scrollToReveal(tapeRef.current, event.target)
+    // Un cuadro después: al enfocar, el navegador hace su propio scroll y pisaría este.
+    if (top !== null) requestAnimationFrame(() => window.scrollTo({ top }))
+  }
+
   return (
     <div ref={rootRef} className="bg-void text-ink">
       <TapeDefs />
@@ -114,8 +123,8 @@ export function TapeStage() {
         ))}
       </nav>
 
-      <div ref={trackRef} className="relative h-[820svh]">
-        <div className="sticky top-0 h-svh min-h-[560px] overflow-hidden bg-void">
+      <div ref={trackRef} onFocus={revealFocused} className="relative h-[820svh]">
+        <div className="sticky top-0 h-svh overflow-hidden bg-void">
           <ContactLayer />
           <SkillsLayer />
           <ExperienceLayer />

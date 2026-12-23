@@ -28,6 +28,7 @@ Un cambio está listo cuando `npm run lint` y `npm run build` pasan.
 | `src/data/projects.ts` | Proyectos con su stack, demo y repositorio. Todos necesitan demo para el botón «Visitar». |
 | `src/data/skills.ts` | Habilidades agrupadas en Frontend, Backend y datos, y Flujo de trabajo. |
 | `src/components/tape/` | Una capa por sección (`HeroLayer`, `AboutLayer`, `ProjectsLayer`, `ExperienceLayer`, `SkillsLayer`, `ContactLayer`), el OSD con el monograma JL, los efectos VHS y `TapeStage`, que las monta. |
+| `src/components/tape/LayerRegion.tsx` | La zona entre los indicadores de arriba y abajo donde va el contenido de cada sección. |
 | `src/components/tape/animations.ts` | Toda la animación: la intro, los bucles del hero y la línea de tiempo atada al scroll. |
 
 ## Cómo funciona el scroll
@@ -36,6 +37,11 @@ Un cambio está listo cuando `npm run lint` y `npm run build` pasan.
 no mueve el contenido. Avanza una línea de tiempo de GSAP que apaga una capa y enciende la
 siguiente. Los botones de salto (visibles al navegar con Tab) usan `labelToScroll` para llegar a
 cada sección ya encendida.
+
+Si una sección no cabe entre los indicadores, como Proyectos en un celular, el scroll sube su
+contenido hasta el final antes de pasar a la siguiente, y la pista crece lo mismo que sobra. El
+recorrido lo calcula CSS en `LayerRegion`, así que no hay que ajustar nada al agregar proyectos o
+habilidades. En pantallas de menos de 480 px de alto se ocultan la fecha y el contador.
 
 La intro y la línea de tiempo del scroll animan elementos distintos a propósito: si compartieran
 uno, un scroll durante la intro dejaría el hero apagado al volver arriba.

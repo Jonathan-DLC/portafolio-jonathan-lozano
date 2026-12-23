@@ -1,4 +1,5 @@
 import { skillGroups } from '@/data/skills'
+import { LayerRegion } from './LayerRegion'
 
 export function SkillsLayer() {
   return (
@@ -6,9 +7,9 @@ export function SkillsLayer() {
       id="habilidades"
       data-tape="layer-skills"
       aria-labelledby="habilidades-titulo"
-      className="absolute inset-0 z-[2] flex items-center bg-night"
+      className="absolute inset-0 z-[2] bg-night"
     >
-      <div className="mx-auto w-full max-w-[1180px] px-[clamp(20px,5vw,64px)]">
+      <LayerRegion>
         <h2
           id="habilidades-titulo"
           className="mt-0 mb-[clamp(18px,3vh,32px)] font-vhs text-[clamp(40px,5vw,64px)] leading-none font-normal text-signal"
@@ -39,7 +40,7 @@ export function SkillsLayer() {
             </li>
           ))}
         </ul>
-      </div>
+      </LayerRegion>
     </section>
   )
 }
