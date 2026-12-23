@@ -33,7 +33,7 @@ Un cambio está listo cuando `npm run lint` y `npm run build` pasan.
 
 ## Cómo funciona el scroll
 
-`TapeStage` es una pista de `820svh` con un escenario fijo encima (`position: sticky`). El scroll
+`TapeStage` es una pista de `860svh` con un escenario fijo encima (`position: sticky`). El scroll
 no mueve el contenido. Avanza una línea de tiempo de GSAP que apaga una capa y enciende la
 siguiente. Los botones de salto (visibles al navegar con Tab) usan `labelToScroll` para llegar a
 cada sección ya encendida.
@@ -42,6 +42,9 @@ Si una sección no cabe entre los indicadores, como Proyectos en un celular, el 
 contenido hasta el final antes de pasar a la siguiente, y la pista crece lo mismo que sobra. El
 recorrido lo calcula CSS en `LayerRegion`, así que no hay que ajustar nada al agregar proyectos o
 habilidades. En pantallas de menos de 480 px de alto se ocultan la fecha y el contador.
+
+Al empezar a bajar, la moto acelera y sale por la derecha antes de que se apague el hero; al volver
+arriba, regresa en reversa.
 
 La intro y la línea de tiempo del scroll animan elementos distintos a propósito: si compartieran
 uno, un scroll durante la intro dejaría el hero apagado al volver arriba.

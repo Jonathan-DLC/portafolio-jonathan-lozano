@@ -40,9 +40,11 @@ export function HeroLayer() {
           </svg>
         </div>
 
+        {/* El scroll lleva `--ride` de 0 a 1: la moto cruza la pantalla y su estela sale detrás. */}
         <div
+          data-tape="ride"
           aria-hidden="true"
-          className="absolute bottom-[calc(24%-8px)] left-[14%] aspect-[270/140] w-[min(64vw,560px,58vh)] lg:left-[44%] short:left-[48%]"
+          className="absolute bottom-[calc(24%-8px)] left-[14%] aspect-[270/140] w-[min(64vw,560px,58vh)] translate-x-[calc(var(--ride,0)*190vw)] lg:left-[44%] short:left-[48%]"
         >
           <Motorbike />
         </div>
