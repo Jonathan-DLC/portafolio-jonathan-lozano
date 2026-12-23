@@ -5,6 +5,10 @@ export type Chapter = 'Inicio' | 'Sobre mí' | 'Proyectos' | 'Última experienci
 
 type Select = (selector: string) => Element[]
 
+// La pista mide 820svh y la línea de tiempo dura unas 16 unidades: cada pantalla de scroll
+// avanza cerca de 2,2. Con esto el contenido largo sube casi a la misma velocidad que el dedo.
+const UNITS_PER_SCREEN = 2.2
+
 /** Bucles de fondo del hero: luces de la ciudad, carril, ruedas, estela, ruido y barra de tracking. */
 export function startAmbient(q: Select) {
   gsap.to(q('[data-tape="lights"]'), { x: -960, duration: 1.1, repeat: -1, ease: 'none' })
@@ -86,6 +90,7 @@ export function buildTapeTimeline(q: Select, track: Element, calm: boolean) {
   const [line] = q('[data-tape="line"]')
   gsap.set([about, experience, work, skills, contact], { autoAlpha: 0 })
 
+  let extraScroll = 0
   const tape = gsap.timeline({
     scrollTrigger: { trigger: track, start: 'top top', end: 'bottom bottom', scrub: 0.6 },
   })
@@ -114,6 +119,18 @@ export function buildTapeTimeline(q: Select, track: Element, calm: boolean) {
       .to(line, { opacity: 0, duration: 0.15 }, '<')
   }
   const hold = (duration: number) => tape.to({}, { duration })
+  /** Deja la sección quieta para leerla y, si no cabe en la pantalla, la sube hasta el final. */
+  const read = (layer: Element, name: string, duration: number) => {
+    const { content, overflow } = measureRegion(layer)
+    const travel = (overflow / window.innerHeight) * UNITS_PER_SCREEN
+    extraScroll += overflow
+    hold(0.2)
+    tape
+      .addLabel(`${name}:start`)
+      .fromTo(content, { '--advance': 0 }, { '--advance': 1, duration: Math.max(duration - 0.4, travel), ease: 'none' })
+      .addLabel(`${name}:end`)
+    hold(0.2)
+  }
 
   hold(0.5)
   tape.addLabel('toAbout')
@@ -121,31 +138,62 @@ export function buildTapeTimeline(q: Select, track: Element, calm: boolean) {
   switchOn(about)
   tape.fromTo(q('[data-tape="word"]'), { opacity: 0.12 }, { opacity: 1, stagger: 0.06, duration: 0.3, ease: 'none' })
   tape.addLabel('about')
-  hold(0.6)
+  read(about, 'about', 0.6)
   tape.addLabel('toProjects')
   switchOff(about)
   switchOn(work)
   tape.from(q('[data-tape="cassette"]'), { xPercent: 110, duration: 0.6, stagger: 0.35, ease: 'power2.out' })
   tape.addLabel('projects')
-  hold(0.8)
+  read(work, 'projects', 0.8)
   tape.addLabel('toExperience')
   switchOff(work)
   switchOn(experience)
   tape.addLabel('experience')
-  hold(1.2)
+  read(experience, 'experience', 1.2)
   tape.addLabel('toSkills')
   switchOff(experience)
   switchOn(skills)
   // Los casetes de habilidades entran desde abajo, como una cinta que se mete en la videocasetera.
   tape.from(q('[data-tape="skill-case"]'), { yPercent: 130, duration: 0.6, stagger: 0.3, ease: 'power2.out' })
   tape.addLabel('skills')
-  hold(0.8)
+  read(skills, 'skills', 0.8)
   tape.addLabel('toContact')
   switchOff(skills)
   switchOn(contact)
   tape.addLabel('contact')
-  hold(0.6)
+  read(contact, 'contact', 0.6)
+  // La pista crece lo mismo que sobra de contenido, para no acelerar el resto de la cinta.
+  gsap.set(track, { height: `calc(820svh + ${Math.round(extraScroll)}px)` })
   return tape
+}
+
+function measureRegion(layer: Element) {
+  const region = layer.querySelector<HTMLElement>('[data-tape="region"]')!
+  const content = region.querySelector<HTMLElement>('[data-tape="content"]')!
+  return { region, content, overflow: Math.max(0, content.offsetHeight - region.clientHeight) }
+}
+
+/**
+ * Posición de scroll que centra un elemento de una sección que no cabe entera, o `null` si la
+ * sección cabe. Hace falta al navegar con teclado: el navegador no sabe mover la línea de tiempo.
+ */
+export function scrollToReveal(tape: gsap.core.Timeline, element: Element) {
+  const layer = element.closest('[data-tape^="layer-"]')
+  const trigger = tape.scrollTrigger
+  if (!layer || !trigger) return null
+  const name = layer.getAttribute('data-tape')!.replace('layer-', '')
+  if (tape.labels[`${name}:start`] === undefined) return null
+
+  const { region, content, overflow } = measureRegion(layer)
+  if (overflow === 0) return null
+  const target = element.getBoundingClientRect()
+
+  // Sin pasarse del comienzo ni del final del contenido.
+  const offset = target.top - content.getBoundingClientRect().top - (region.clientHeight - target.height) / 2
+  const advance = gsap.utils.clamp(0, 1, offset / overflow)
+  const start = trigger.labelToScroll(`${name}:start`)
+  const end = trigger.labelToScroll(`${name}:end`)
+  return start + (end - start) * advance
 }
 
 export function chapterAt(tape: gsap.core.Timeline, progress: number): Chapter {

@@ -1,4 +1,5 @@
 import pasionViajeraLogo from '@/assets/pasion-viajera.png'
+import { LayerRegion } from './LayerRegion'
 
 export function ExperienceLayer() {
   return (
@@ -6,9 +7,9 @@ export function ExperienceLayer() {
       id="experiencia"
       aria-labelledby="experiencia-titulo"
       data-tape="layer-experience"
-      className="absolute inset-0 flex items-center bg-night"
+      className="absolute inset-0 bg-night"
     >
-      <div className="mx-auto w-full max-w-[1180px] px-[clamp(20px,5vw,64px)]">
+      <LayerRegion>
         <h2 id="experiencia-titulo" className="mb-4 font-vhs text-[clamp(40px,5vw,64px)] leading-none text-signal">
           Última experiencia
         </h2>
@@ -44,7 +45,7 @@ export function ExperienceLayer() {
             </div>
           </div>
         </article>
-      </div>
+      </LayerRegion>
     </section>
   )
 }
