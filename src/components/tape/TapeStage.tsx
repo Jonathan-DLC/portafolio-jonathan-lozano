@@ -123,7 +123,7 @@ export function TapeStage() {
         ))}
       </nav>
 
-      <div ref={trackRef} onFocus={revealFocused} className="relative h-[820svh]">
+      <div ref={trackRef} onFocus={revealFocused} className="relative h-[860svh]">
         <div className="sticky top-0 h-svh overflow-hidden bg-void">
           <ContactLayer />
           <SkillsLayer />

@@ -14,18 +14,27 @@ export function Motorbike() {
           <stop offset="0" stopColor="#00F0FF" stopOpacity="0.55" />
           <stop offset="1" stopColor="#00F0FF" stopOpacity="0" />
         </radialGradient>
+        {/* La estela se apaga hacia atrás: su final se ve cuando la moto sale de la pantalla. */}
+        <linearGradient id="bike-trail" gradientUnits="userSpaceOnUse" x1="-760" x2="-260">
+          <stop offset="0" stopColor="#FF6B00" stopOpacity="0" />
+          <stop offset="1" stopColor="#FF6B00" />
+        </linearGradient>
+        <linearGradient id="bike-trail-red" gradientUnits="userSpaceOnUse" x1="-560" x2="-200">
+          <stop offset="0" stopColor="#FF3B30" stopOpacity="0" />
+          <stop offset="1" stopColor="#FF3B30" />
+        </linearGradient>
       </defs>
 
       {/* Reflejo del neón en la carretera */}
       <ellipse cx="172" cy="150" rx="165" ry="13" fill="url(#bike-glow)" />
 
-      <path d="M56 65 C-30 63 -200 68 -760 65" fill="none" stroke="#FF6B00" strokeOpacity="0.25" strokeWidth="11" />
+      <path d="M56 65 C-30 63 -200 68 -760 65" fill="none" stroke="url(#bike-trail)" strokeOpacity="0.25" strokeWidth="11" />
       {/* Los trazos suman 74 y 37 para caber exactos en el recorrido de 148 de `startAmbient`. */}
       <path
         data-tape="trail"
         d="M56 65 C-30 63 -200 68 -760 65"
         fill="none"
-        stroke="#FF6B00"
+        stroke="url(#bike-trail)"
         strokeWidth="3"
         strokeDasharray="60 14"
       />
@@ -33,7 +42,7 @@ export function Motorbike() {
         data-tape="trail"
         d="M62 76 C-20 74 -160 78 -560 76"
         fill="none"
-        stroke="#FF3B30"
+        stroke="url(#bike-trail-red)"
         strokeOpacity="0.6"
         strokeWidth="2"
         strokeDasharray="23 14"

@@ -5,9 +5,9 @@ export type Chapter = 'Inicio' | 'Sobre mí' | 'Proyectos' | 'Última experienci
 
 type Select = (selector: string) => Element[]
 
-// La pista mide 820svh y la línea de tiempo dura unas 16 unidades: cada pantalla de scroll
-// avanza cerca de 2,2. Con esto el contenido largo sube casi a la misma velocidad que el dedo.
-const UNITS_PER_SCREEN = 2.2
+// La pista mide 860svh y la línea de tiempo dura unas 17,5 unidades: cada pantalla de scroll
+// avanza cerca de 2,3. Con esto el contenido largo sube casi a la misma velocidad que el dedo.
+const UNITS_PER_SCREEN = 2.3
 
 /** Bucles de fondo del hero: luces de la ciudad, carril, ruedas, estela, ruido y barra de tracking. */
 export function startAmbient(q: Select) {
@@ -132,7 +132,13 @@ export function buildTapeTimeline(q: Select, track: Element, calm: boolean) {
     hold(0.2)
   }
 
-  hold(0.5)
+  if (calm) {
+    hold(0.5)
+  } else {
+    // La moto toma impulso hacia atrás, acelera y sale por la derecha antes de que se apague el hero.
+    hold(0.15)
+    tape.fromTo(q('[data-tape="ride"]'), { '--ride': 0 }, { '--ride': 1, duration: 1.2, ease: 'back.in(0.5)' })
+  }
   tape.addLabel('toAbout')
   switchOff(hero)
   switchOn(about)
@@ -163,7 +169,7 @@ export function buildTapeTimeline(q: Select, track: Element, calm: boolean) {
   tape.addLabel('contact')
   read(contact, 'contact', 0.6)
   // La pista crece lo mismo que sobra de contenido, para no acelerar el resto de la cinta.
-  gsap.set(track, { height: `calc(820svh + ${Math.round(extraScroll)}px)` })
+  gsap.set(track, { height: `calc(860svh + ${Math.round(extraScroll)}px)` })
   return tape
 }
 
