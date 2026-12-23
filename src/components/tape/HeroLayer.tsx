@@ -41,9 +41,8 @@ export function HeroLayer() {
         </div>
 
         <div
-          data-tape="bike"
           aria-hidden="true"
-          className="absolute bottom-[calc(24%-18px)] left-[14%] aspect-[320/130] w-[min(50vw,620px,62vh)] short:left-[48%]"
+          className="absolute bottom-[calc(24%-8px)] left-[14%] aspect-[270/140] w-[min(64vw,560px,58vh)] lg:left-[44%] short:left-[48%]"
         >
           <Motorbike />
         </div>

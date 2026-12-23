@@ -13,11 +13,11 @@ const UNITS_PER_SCREEN = 2.2
 export function startAmbient(q: Select) {
   gsap.to(q('[data-tape="lights"]'), { x: -960, duration: 1.1, repeat: -1, ease: 'none' })
   gsap.to(q('[data-tape="lane"]'), { x: -160, duration: 0.22, repeat: -1, ease: 'none' })
-  gsap.to(q('[data-tape="wheel-rear"]'), { rotation: 360, svgOrigin: '72 102', duration: 0.28, repeat: -1, ease: 'none' })
-  gsap.to(q('[data-tape="wheel-front"]'), { rotation: 360, svgOrigin: '252 102', duration: 0.28, repeat: -1, ease: 'none' })
+  gsap.to(q('[data-tape="wheel-rear"]'), { rotation: 360, svgOrigin: '80 114', duration: 0.28, repeat: -1, ease: 'none' })
+  gsap.to(q('[data-tape="wheel-front"]'), { rotation: 360, svgOrigin: '264 114', duration: 0.28, repeat: -1, ease: 'none' })
   // 148 = 60 + 14 + 60 + 14: dos periodos del trazo discontinuo, para que el bucle no salte.
   gsap.to(q('[data-tape="trail"]'), { strokeDashoffset: 148, duration: 0.3, repeat: -1, ease: 'none' })
-  gsap.to(q('[data-tape="bike"]'), { y: -3, duration: 0.18, yoyo: true, repeat: -1, ease: 'sine.inOut' })
+  gsap.to(q('[data-tape="bike"]'), { y: -2, duration: 0.18, yoyo: true, repeat: -1, ease: 'sine.inOut' })
   gsap.to(q('[data-tape="noise"]'), {
     x: 'random(-50, 50)',
     y: 'random(-50, 50)',
