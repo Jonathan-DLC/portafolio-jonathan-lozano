@@ -78,7 +78,7 @@ export function trackingGlitch(q: Select) {
  * Línea de tiempo atada al scroll: cada sección se apaga como un televisor (a una línea y luego
  * a nada) y la siguiente se enciende. Con movimiento reducido las capas solo se funden.
  * Las etiquetas `to*` marcan dónde empieza cada cambio y las demás dónde la sección ya terminó
- * de entrar (palabras encendidas, casetes en su sitio); esas son el destino de los enlaces de salto.
+ * de entrar (palabras encendidas, casetes en su sitio); esas son el destino del menú.
  */
 export function buildTapeTimeline(q: Select, track: Element, calm: boolean) {
   const [hero] = q('[data-tape="layer-hero"]')
@@ -94,6 +94,7 @@ export function buildTapeTimeline(q: Select, track: Element, calm: boolean) {
   const tape = gsap.timeline({
     scrollTrigger: { trigger: track, start: 'top top', end: 'bottom bottom', scrub: 0.6 },
   })
+  tape.addLabel('home')
 
   const switchOff = (layer: Element) => {
     if (calm) {

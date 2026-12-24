@@ -18,15 +18,8 @@ import { Osd } from './Osd'
 import { ProjectsLayer } from './ProjectsLayer'
 import { SkillsLayer } from './SkillsLayer'
 import { TapeDefs } from './TapeDefs'
+import { TapeMenu } from './TapeMenu'
 import { VhsOverlay } from './VhsOverlay'
-
-const SKIP_TARGETS = [
-  { label: 'Ir a Sobre mí', timelineLabel: 'about' },
-  { label: 'Ir a Proyectos', timelineLabel: 'projects' },
-  { label: 'Ir a Última experiencia', timelineLabel: 'experience' },
-  { label: 'Ir a Habilidades', timelineLabel: 'skills' },
-  { label: 'Ir a Contacto', timelineLabel: 'contact' },
-]
 
 /**
  * La página entera es una pista alta con un escenario fijo encima: el scroll no mueve el
@@ -96,7 +89,8 @@ export function TapeStage() {
   const skipTo = (label: string) => {
     const trigger = tapeRef.current?.scrollTrigger
     if (!trigger) return
-    window.scrollTo({ top: trigger.labelToScroll(label), behavior: 'smooth' })
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    window.scrollTo({ top: trigger.labelToScroll(label), behavior: calm ? 'instant' : 'smooth' })
   }
 
   // Con Tab se puede llegar a un enlace que todavía está fuera de la zona visible.
@@ -110,18 +104,7 @@ export function TapeStage() {
   return (
     <div ref={rootRef} className="bg-void text-ink">
       <TapeDefs />
-      <nav aria-label="Saltar a una sección" className="fixed top-3 left-1/2 z-50 flex -translate-x-1/2 gap-2">
-        {SKIP_TARGETS.map((target) => (
-          <button
-            key={target.timelineLabel}
-            type="button"
-            onClick={() => skipTo(target.timelineLabel)}
-            className="sr-only bg-ink px-3 py-2 font-vhs text-xl text-night focus:not-sr-only"
-          >
-            {target.label}
-          </button>
-        ))}
-      </nav>
+      <TapeMenu chapter={chapter} onSelect={skipTo} />
 
       <div ref={trackRef} onFocus={revealFocused} className="relative h-[860svh]">
         <div className="sticky top-0 h-svh overflow-hidden bg-void">
