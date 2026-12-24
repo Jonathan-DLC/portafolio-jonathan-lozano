@@ -78,6 +78,11 @@
     color-scheme: dark;
   }
 
+  /* Con el menú abierto no se mueve la cinta de atrás. */
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+
   body {
     margin: 0;
     background: var(--color-void);

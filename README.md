@@ -28,6 +28,7 @@ Un cambio está listo cuando `npm run lint` y `npm run build` pasan.
 | `src/data/projects.ts` | Proyectos con su stack, demo y repositorio. Todos necesitan demo para el botón «Visitar». |
 | `src/data/skills.ts` | Habilidades agrupadas en Frontend, Backend y datos, y Flujo de trabajo. |
 | `src/components/tape/` | Una capa por sección (`HeroLayer`, `AboutLayer`, `ProjectsLayer`, `ExperienceLayer`, `SkillsLayer`, `ContactLayer`), el OSD con el monograma JL, los efectos VHS y `TapeStage`, que las monta. |
+| `src/components/tape/TapeMenu.tsx` | El menú de secciones, con la que se está viendo marcada. |
 | `src/components/tape/LayerRegion.tsx` | La zona entre los indicadores de arriba y abajo donde va el contenido de cada sección. |
 | `src/components/tape/animations.ts` | Toda la animación: la intro, los bucles del hero y la línea de tiempo atada al scroll. |
 
@@ -35,8 +36,8 @@ Un cambio está listo cuando `npm run lint` y `npm run build` pasan.
 
 `TapeStage` es una pista de `860svh` con un escenario fijo encima (`position: sticky`). El scroll
 no mueve el contenido. Avanza una línea de tiempo de GSAP que apaga una capa y enciende la
-siguiente. Los botones de salto (visibles al navegar con Tab) usan `labelToScroll` para llegar a
-cada sección ya encendida.
+siguiente. El menú usa `labelToScroll` para llegar a cada sección ya encendida; desde 1024 px de
+ancho se ve completo y en pantallas más angostas se abre con el botón «Menú».
 
 Si una sección no cabe entre los indicadores, como Proyectos en un celular, el scroll sube su
 contenido hasta el final antes de pasar a la siguiente, y la pista crece lo mismo que sobra. El
